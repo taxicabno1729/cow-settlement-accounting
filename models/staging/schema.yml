@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_settlements
+    description: One row per CoW-style settlement batch (cleaned types).
+    columns:
+      - name: batch_id
+        description: Unique settlement batch id.
+        tests:
+          - not_null
+          - unique
+      - name: tx_hash
+        description: Settlement transaction hash.
+        tests:
+          - not_null
+          - unique
+      - name: solver
+        description: Solver that submitted the settlement.
+        tests:
+          - not_null
+      - name: status
+        description: Settlement outcome.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['settled', 'failed', 'reverted']
+      - name: chain
+        tests:
+          - accepted_values:
+              values: ['ethereum']
+      - name: gas_cost_usd
+        tests:
+          - not_null
+
+  - name: stg_trades
+    description: One row per trade inside a settlement batch.
+    columns:
+      - name: trade_id
+        tests:
+          - not_null
+          - unique
+      - name: batch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_settlements')
+              field: batch_id
+      - name: surplus_usd
+        tests:
+          - not_null
+
+  - name: stg_auction_bids
+    description: One row per solver bid in a batch auction.
+    columns:
+      - name: batch_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_settlements')
+              field: batch_id
+      - name: solver
+        tests:
+          - not_null
+      - name: bid_surplus_usd
+        tests:
+          - not_null

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: mart_solver_leaderboard
+    description: Per-solver wins, win rate, surplus and cost efficiency.
+    columns:
+      - name: solver
+        tests:
+          - not_null
+          - unique
+      - name: win_rate
+        tests:
+          - not_null
+
+  - name: mart_daily_volume
+    description: Daily batches, settled batches, volume and surplus.
+    columns:
+      - name: block_date
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_settlement_cost
+    description: Daily gas cost and fee profile.
+    columns:
+      - name: block_date
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_anomalies
+    description: Alert rows emitted when a rule threshold trips.
+    columns:
+      - name: rule
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - failed_settlement_spike
+                - settlement_cost_spike
+                - solver_win_rate_collapse

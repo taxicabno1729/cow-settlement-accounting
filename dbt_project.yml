@@ -1,0 +1,56 @@
+name: 'cow_settlement'
+version: '1.0.0'
+config-version: 2
+
+profile: 'cow_settlement'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  cow_settlement:
+    +schema: raw
+    raw_settlements:
+      +column_types:
+        batch_id: varchar
+        tx_hash: varchar
+        solver: varchar
+        block_time: timestamp
+        block_date: date
+        chain: varchar
+        status: varchar
+        gas_cost_usd: double
+        fee_usd: double
+    raw_trades:
+      +column_types:
+        trade_id: integer
+        batch_id: varchar
+        sell_token: varchar
+        buy_token: varchar
+        buy_amount_usd: double
+        surplus_usd: double
+        order_uid: varchar
+    raw_auction_bids:
+      +column_types:
+        batch_id: varchar
+        solver: varchar
+        bid_surplus_usd: double
+        auction_start: timestamp
+        auction_end: timestamp
+
+models:
+  cow_settlement:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
