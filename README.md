@@ -55,7 +55,26 @@ Export shape is one row per alert (`rule`, `entity`, `metric_value`, `baseline_v
 
 ## Results (from `results.json`)
 
-RESULTS_PLACEHOLDER
+Produced by `dbt build --profiles-dir .` on DuckDB in GitHub Actions (Python 3.11):
+
+```
+Finished running 3 seeds, 5 table models, 30 data tests, 5 view models in 1.43s
+Done. PASS=43 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=43
+```
+
+| Item | Value |
+|---|---|
+| Models built / passed | 10 / 10 |
+| dbt tests passed | **30 / 30** (0 failed) |
+| Seeds loaded | 3 |
+| Settlements modeled | 400 |
+| Solver leaderboard rows | 20 |
+| Daily volume / cost rows | 60 / 60 |
+| Anomalies reported | 20 |
+| HHI (surplus concentration) | 0.1245 |
+| Top-1 solver surplus share | 0.2811 |
+
+> Executed in CI: `dbt-duckdb` could not be installed on the dev machine at build time (PyPI timeouts), so the GitHub Actions run is the recorded execution path. `results.json` is that run's output.
 
 ## Run
 
