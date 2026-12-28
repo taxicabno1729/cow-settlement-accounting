@@ -1,0 +1,27 @@
+name: Health Check
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: dbt build (seed + run + test) on DuckDB
+        run: dbt build --profiles-dir .
+      - name: Summarise build into results.json
+        run: python3 scripts/summarise.py
+      - name: Show results.json
+        run: cat results.json
